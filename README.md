@@ -30,7 +30,7 @@ The controller installs the BMv2 pipeline and static entries through P4Runtime. 
 - Mininet and `ethtool`
 - Go 1.25 or Go automatic toolchain selection
 - Python 3 with Scapy
-- Linux user namespaces enabled
+- `sudo` access for Mininet
 
 No container image or separate P4 toolchain is required.
 
@@ -48,6 +48,8 @@ Start the topology and open the Mininet CLI:
 make run
 ```
 
+The command uses `sudo` for Mininet and may prompt for your password.
+
 For example:
 
 ```text
@@ -61,7 +63,7 @@ Run the complete test suite:
 make test
 ```
 
-The integration test starts all four switches, installs and reads back the P4Runtime state, checks ping in both directions, and traces deterministic UDP flows at each hop. It verifies same-flow stability, use of both paths, lack of duplication, the expected TTL at every hop, invalid-packet drops, and complete cleanup. Mininet runs inside an isolated rootless user and network namespace.
+The integration test starts all four switches, installs and reads back the P4Runtime state, checks ping in both directions, and traces deterministic UDP flows at each hop. It verifies same-flow stability, use of both paths, lack of duplication, the expected TTL at every hop, invalid-packet drops, and complete cleanup. The build runs as the current user; only the Mininet topology and integration test run through `sudo`.
 
 Remove generated files with:
 

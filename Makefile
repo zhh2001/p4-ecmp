@@ -7,7 +7,7 @@ P4_SOURCE := p4/ecmp.p4
 P4INFO := $(BUILD_DIR)/ecmp.p4info.txtpb
 BMV2_JSON := $(BUILD_DIR)/ecmp.json
 CONTROLLER := $(BUILD_DIR)/ecmp-controller
-NS_RUN := unshare --user --map-root-user --mount --net --pid --fork --mount-proc
+PRIV_RUN ?= sudo
 
 .PHONY: all build run test clean
 
@@ -24,13 +24,13 @@ $(CONTROLLER): controller/main.go go.mod go.sum
 	$(GO) build -trimpath -o $@ ./controller
 
 run: build
-	$(NS_RUN) env PYTHONDONTWRITEBYTECODE=1 $(PYTHON) mininet/topology.py
+	$(PRIV_RUN) env PYTHONDONTWRITEBYTECODE=1 $(PYTHON) mininet/topology.py
 
 test: build
 	$(GO) test -count=1 ./...
 	$(GO) vet ./...
 	PYTHONPYCACHEPREFIX=$(abspath $(BUILD_DIR)/pycache) $(PYTHON) -m py_compile mininet/topology.py tests/integration.py
-	$(NS_RUN) env PYTHONDONTWRITEBYTECODE=1 $(PYTHON) tests/integration.py
+	$(PRIV_RUN) env PYTHONDONTWRITEBYTECODE=1 $(PYTHON) tests/integration.py
 
 clean:
 	$(RM) -r -- $(BUILD_DIR)
