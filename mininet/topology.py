@@ -139,8 +139,12 @@ class Bmv2Switch(Switch):
 
 class EcmpTopo(Topo):
     def build(self, run_dir):
-        h1 = self.addHost("h1", ip=None, mac=HOSTS["h1"]["mac"])
-        h2 = self.addHost("h2", ip=None, mac=HOSTS["h2"]["mac"])
+        h1 = self.addHost(
+            "h1", ip=HOSTS["h1"]["address"], mac=HOSTS["h1"]["mac"]
+        )
+        h2 = self.addHost(
+            "h2", ip=HOSTS["h2"]["address"], mac=HOSTS["h2"]["mac"]
+        )
         switches = {
             name: self.addSwitch(
                 name,

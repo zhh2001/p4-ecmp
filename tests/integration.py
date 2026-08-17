@@ -234,6 +234,16 @@ def assert_ping(host, destination):
         raise AssertionError(f"{host.name} -> {destination}: incomplete ping\n{output}")
 
 
+def assert_ping_all(network):
+    expected = {"h1": "10.0.1.1", "h2": "10.0.4.2"}
+    actual = {name: network.net.get(name).IP() for name in expected}
+    if actual != expected:
+        raise AssertionError(f"Mininet host IP metadata differs: {actual}")
+    loss = network.net.pingAll(timeout="1")
+    if loss != 0:
+        raise AssertionError(f"Mininet pingAll reported {loss}% packet loss")
+
+
 def expected_tokens(prefix):
     stable = {
         f"{prefix}-stable-{index:03d}" for index in range(PACKETS_PER_STABLE_FLOW)
@@ -500,6 +510,7 @@ def integration_main():
         ):
             raise AssertionError("a BMv2 switch exited after pipeline installation")
 
+        assert_ping_all(network)
         assert_ping(network.net.get("h1"), "10.0.4.2")
         assert_ping(network.net.get("h2"), "10.0.1.1")
         forward_counts, forward_stable = run_ecmp_trial(network, "forward")

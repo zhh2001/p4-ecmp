@@ -53,6 +53,7 @@ The command uses `sudo` for Mininet and may prompt for your password.
 For example:
 
 ```text
+mininet> pingall
 mininet> h1 ping -c 3 10.0.4.2
 mininet> h2 ping -c 3 10.0.1.1
 ```
